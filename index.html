@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX SPORT - Thời Trang & Phụ Kiện Thể Thao Chính Hãng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        apex: {
+                            black: '#111111',
+                            bg: '#F8F9FA',
+                            accent: '#FF4500',
+                            accentHover: '#e03d00',
+                            neon: '#00E676',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-apex-bg text-apex-black font-sans antialiased">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-apex-black text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN TỪ <span class="text-apex-accent font-bold">500.000Đ</span> | ĐỔI TRẢ MIỄN PHÍ TRONG 30 NGÀY
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 bg-apex-black text-white flex items-center justify-center rounded-lg group-hover:bg-apex-accent transition-colors">
+                        <i class="fa-solid fa-bolt text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter uppercase">APEX<span class="text-apex-accent">SPORT</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-bold uppercase tracking-wide">
+                    <a href="#products" onclick="filterByCategory('all')" class="hover:text-apex-accent transition-colors">Nam</a>
+                    <a href="#products" onclick="filterByCategory('all')" class="hover:text-apex-accent transition-colors">Nữ</a>
+                    <a href="#products" onclick="filterByCategory('running')" class="hover:text-apex-accent transition-colors">Giày</a>
+                    <a href="#products" onclick="filterByCategory('gym')" class="hover:text-apex-accent transition-colors">Phụ kiện</a>
+                    <a href="#categories" class="hover:text-apex-accent transition-colors">Bộ môn</a>
+                    <a href="#flash-sale" class="text-apex-accent hover:text-apex-accentHover transition-colors">Khuyến mãi</a>
+                </nav>
+
+                <!-- Search & Icons -->
+                <div class="flex items-center gap-3 md:gap-5">
+                    <div class="hidden sm:flex items-center bg-gray-100 rounded-full px-4 py-2 w-48 md:w-64 focus-within:ring-2 focus-within:ring-apex-accent transition-all">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
+                        <input id="search-input" type="text" placeholder="Tìm sản phẩm..." 
+                               class="bg-transparent border-none outline-none text-sm ml-2 w-full placeholder-gray-400">
+                    </div>
+
+                    <button class="p-2 hover:text-apex-accent transition-colors hidden sm:block" title="Tài khoản">
+                        <i class="fa-regular fa-user text-xl"></i>
+                    </button>
+
+                    <button id="cart-btn" class="relative p-2 hover:text-apex-accent transition-colors" title="Giỏ hàng">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-apex-accent text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="sm:hidden pb-3">
+                <div class="flex items-center bg-gray-100 rounded-full px-4 py-2 w-full">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
+                    <input id="search-input-mobile" type="text" placeholder="Tìm giày, áo tập, phụ kiện..." 
+                           class="bg-transparent border-none outline-none text-sm ml-2 w-full placeholder-gray-400">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-apex-black text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Vận động viên tập luyện" 
+                 class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
+            <span class="inline-block bg-apex-accent text-white text-xs font-extrabold uppercase px-3 py-1 rounded mb-4 tracking-widest">
+                Bộ sưu tập mới 2026
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black uppercase leading-tight tracking-tight max-w-3xl">
+                Bứt phá giới hạn <span class="text-apex-accent">Mỗi ngày</span>
+            </h1>
+            <p class="mt-4 text-base md:text-lg text-gray-200 max-w-xl leading-relaxed">
+                Trang phục và giày thể thao công nghệ cao, tối ưu độ thoáng khí và hỗ trợ tối đa cho mọi bài tập chạy bộ, gym và thi đấu chuyên nghiệp.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+                <a href="#products" class="bg-apex-accent hover:bg-apex-accentHover text-white font-bold uppercase px-8 py-4 rounded-lg tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg shadow-orange-600/30">
+                    Mua ngay <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#categories" class="bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-bold uppercase px-8 py-4 rounded-lg tracking-wider transition-all">
+                    Khám phá bộ môn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 text-apex-accent flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm uppercase">Miễn phí vận chuyển</h3>
+                        <p class="text-xs text-gray-500">Cho đơn hàng từ 500.000đ</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 text-apex-accent flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm uppercase">Đổi trả 30 ngày</h3>
+                        <p class="text-xs text-gray-500">Miễn phí đổi size tận nơi</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 text-apex-accent flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm uppercase">Chính hãng 100%</h3>
+                        <p class="text-xs text-gray-500">Bảo hành keo & đường may</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 text-apex-accent flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm uppercase">Hỗ trợ 24/7</h3>
+                        <p class="text-xs text-gray-500">Tư vấn chọn size chuẩn xác</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Danh mục nổi bật</h2>
+                <p class="text-gray-500 text-sm mt-1">Chọn trang bị chuyên dụng theo bộ môn của bạn</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div onclick="filterByCategory('running')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-sm">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80" alt="Chạy bộ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <h3 class="text-xl font-black uppercase">Chạy bộ</h3>
+                    <span class="text-xs text-apex-accent font-bold uppercase tracking-wider group-hover:underline">Xem sản phẩm <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+            <div onclick="filterByCategory('gym')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-sm">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt="Gym & Fitness" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <h3 class="text-xl font-black uppercase">Gym & Fitness</h3>
+                    <span class="text-xs text-apex-accent font-bold uppercase tracking-wider group-hover:underline">Xem sản phẩm <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+            <div onclick="filterByCategory('football')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-sm">
+                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80" alt="Bóng đá" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <h3 class="text-xl font-black uppercase">Bóng đá</h3>
+                    <span class="text-xs text-apex-accent font-bold uppercase tracking-wider group-hover:underline">Xem sản phẩm <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+            <div onclick="filterByCategory('racket')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-sm">
+                <img src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=800&q=80" alt="Cầu lông & Tennis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <h3 class="text-xl font-black uppercase">Cầu lông / Tennis</h3>
+                    <span class="text-xs text-apex-accent font-bold uppercase tracking-wider group-hover:underline">Xem sản phẩm <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sale Banner -->
+    <section id="flash-sale" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div class="bg-apex-black rounded-3xl p-8 md:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-64 h-64 bg-apex-accent/20 rounded-full blur-3xl"></div>
+            <div class="relative z-10 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 bg-apex-accent text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-fire"></i> Flash Sale Cuối Tuần
+                </span>
+                <h2 class="text-3xl md:text-4xl font-black uppercase">Giảm đến <span class="text-apex-accent">40%</span> tất cả giày chạy</h2>
+                <p class="text-gray-300 mt-2 max-w-lg">Nhanh tay sở hữu những mẫu giày và phụ kiện bán chạy nhất với mức giá ưu đãi có hạn.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-3 sm:gap-4">
+                <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center">
+                    <span id="timer-hours" class="text-2xl sm:text-3xl font-black">05</span>
+                    <span class="text-[10px] uppercase text-gray-300">Giờ</span>
+                </div>
+                <span class="text-2xl font-bold text-apex-accent">:</span>
+                <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center">
+                    <span id="timer-minutes" class="text-2xl sm:text-3xl font-black">42</span>
+                    <span class="text-[10px] uppercase text-gray-300">Phút</span>
+                </div>
+                <span class="text-2xl font-bold text-apex-accent">:</span>
+                <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center">
+                    <span id="timer-seconds" class="text-2xl sm:text-3xl font-black">19</span>
+                    <span class="text-[10px] uppercase text-gray-300">Giây</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Showcase -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Sản phẩm nổi bật</h2>
+                <p id="filter-status" class="text-gray-500 text-sm mt-1">Hiển thị tất cả sản phẩm chính hãng</p>
+            </div>
+            <!-- Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="filter-tabs">
+                <button data-filter="all" class="filter-tab active bg-apex-black text-white px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors">Tất cả</button>
+                <button data-filter="bestseller" class="filter-tab bg-white text-apex-black border border-gray-200 hover:border-apex-black px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors">Bán chạy</button>
+                <button data-filter="new" class="filter-tab bg-white text-apex-black border border-gray-200 hover:border-apex-black px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors">Mới về</button>
+                <button data-filter="sale" class="filter-tab bg-white text-apex-black border border-gray-200 hover:border-apex-black px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors">Giảm giá</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Rendered by JS -->
+        </div>
+
+        <div id="no-results" class="hidden text-center py-16">
+            <i class="fa-solid fa-box-open text-4xl text-gray-300 mb-3"></i>
+            <p class="text-gray-500 font-medium">Không tìm thấy sản phẩm phù hợp với từ khóa của bạn.</p>
+            <button onclick="resetFilters()" class="mt-4 text-apex-accent font-bold underline">Xem tất cả sản phẩm</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-apex-black text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-apex-accent text-white flex items-center justify-center rounded-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <span class="text-xl font-black tracking-tighter uppercase">APEX<span class="text-apex-accent">SPORT</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Hệ thống phân phối giày dép, trang phục và phụ kiện thể thao chính hãng hàng đầu. Đồng hành cùng bạn trên mọi cung đường và buổi tập.
+                    </p>
+                    <div class="flex items-center gap-4 mt-6">
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-apex-accent flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-apex-accent flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-apex-accent flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-apex-accent flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-sm">Danh mục</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#products" onclick="filterByCategory('running')" class="hover:text-white transition-colors">Giày chạy bộ</a></li>
+                        <li><a href="#products" onclick="filterByCategory('gym')" class="hover:text-white transition-colors">Trang phục Gym & Fitness</a></li>
+                        <li><a href="#products" onclick="filterByCategory('football')" class="hover:text-white transition-colors">Giày & Áo bóng đá</a></li>
+                        <li><a href="#products" onclick="filterByCategory('racket')" class="hover:text-white transition-colors">Cầu lông & Tennis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-sm">Hỗ trợ khách hàng</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Hướng dẫn chọn size</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Chính sách đổi trả 30 ngày</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tra cứu đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-4 text-sm">Đăng ký nhận ưu đãi</h4>
+                    <p class="text-gray-400 text-sm mb-4">Nhận ngay voucher giảm 10% cho đơn hàng đầu tiên.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex">
+                        <input type="email" required placeholder="Email của bạn..." class="bg-gray-800 text-white text-sm px-4 py-3 rounded-l-lg outline-none w-full border border-gray-700 focus:border-apex-accent">
+                        <button type="submit" class="bg-apex-accent hover:bg-apex-accentHover text-white font-bold px-4 rounded-r-lg transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-gray-500 text-xs">
+                &copy; 2026 APEX SPORT. Thiết kế sẵn sàng để triển khai trên GitHub Pages.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer Backdrop -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden transition-opacity" onclick="toggleCart(false)"></div>
+
+    <!-- Cart Drawer -->
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between p-5 border-b border-gray-200">
+            <h3 class="text-lg font-black uppercase flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-apex-accent"></i> Giỏ hàng của bạn
+            </h3>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-500">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Rendered by JS -->
+        </div>
+
+        <div class="border-t border-gray-200 p-5 bg-gray-50">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-600 font-medium">Tổng cộng:</span>
+                <span id="cart-total" class="text-2xl font-black text-apex-accent">0đ</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-apex-black hover:bg-apex-accent text-white font-bold uppercase py-3.5 rounded-xl tracking-wider transition-colors">
+                Tiến hành thanh toán
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-apex-black text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-apex-neon text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">Đã thêm sản phẩm vào giỏ hàng!</span>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Giày chạy bộ Apex Air Velocity Pro",
+                category: "running",
+                price: 1850000,
+                originalPrice: 2450000,
+                rating: 4.9,
+                badge: "-24%",
+                badgeColor: "bg-apex-accent",
+                tags: ["bestseller", "sale"],
+                sizes: ["39", "40", "41", "42", "43"],
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Áo thun tập Gym DryFit Co Giãn 4 Chiều",
+                category: "gym",
+                price: 390000,
+                originalPrice: null,
+                rating: 4.8,
+                badge: "NEW",
+                badgeColor: "bg-apex-black",
+                tags: ["new", "bestseller"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Giày đá bóng sân cỏ nhân tạo Striker X",
+                category: "football",
+                price: 1290000,
+                originalPrice: 1650000,
+                rating: 4.7,
+                badge: "-22%",
+                badgeColor: "bg-apex-accent",
+                tags: ["sale", "bestseller"],
+                sizes: ["38", "39", "40", "41", "42"],
+                image: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Quần short chạy bộ 2 lớp có túi điện thoại",
+                category: "running",
+                price: 320000,
+                originalPrice: null,
+                rating: 4.9,
+                badge: "NEW",
+                badgeColor: "bg-apex-black",
+                tags: ["new"],
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Túi trống thể thao đa năng ngăn đựng giày",
+                category: "gym",
+                price: 550000,
+                originalPrice: 690000,
+                rating: 4.8,
+                badge: "-20%",
+                badgeColor: "bg-apex-accent",
+                tags: ["sale"],
+                sizes: ["Free Size"],
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Vợt cầu lông Carbon UltraLight 4U",
+                category: "racket",
+                price: 1450000,
+                originalPrice: null,
+                rating: 5.0,
+                badge: "NEW",
+                badgeColor: "bg-apex-black",
+                tags: ["new", "bestseller"],
+                sizes: ["4U-G5"],
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                name: "Áo khoác gió chống nước chạy bộ Apex Shield",
+                category: "running",
+                price: 780000,
+                originalPrice: 980000,
+                rating: 4.6,
+                badge: "-20%",
+                badgeColor: "bg-apex-accent",
+                tags: ["sale"],
+                sizes: ["M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                name: "Bình nước thể thao giữ nhiệt 1000ml",
+                category: "gym",
+                price: 290000,
+                originalPrice: null,
+                rating: 4.9,
+                badge: "HOT",
+                badgeColor: "bg-green-600",
+                tags: ["bestseller"],
+                sizes: ["1000ml"],
+                image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // State
+        let cart = [];
+        let selectedSizes = {};
+        let currentFilter = 'all';
+        let currentCategory = null;
+        let searchQuery = '';
+
+        // Initialize selected sizes
+        products.forEach(p => {
+            selectedSizes[p.id] = p.sizes[0];
+        });
+
+        // Format VND
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const noResults = document.getElementById('no-results');
+
+            const filtered = products.filter(p => {
+                const matchFilter = currentFilter === 'all' || p.tags.includes(currentFilter);
+                const matchCategory = !currentCategory || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchFilter && matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        ${p.badge ? `<span class="absolute top-3 left-3 ${p.badgeColor} text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wide">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center gap-1 text-amber-400 text-xs mb-1.5">
+                            <i class="fa-solid fa-star"></i>
+                            <span class="text-gray-600 font-semibold">${p.rating}</span>
+                        </div>
+                        <h3 class="font-bold text-sm leading-snug line-clamp-2 min-h-[2.5rem] mb-2">${p.name}</h3>
+                        <div class="flex items-baseline gap-2 mb-3">
+                            <span class="text-lg font-black text-apex-accent">${formatVND(p.price)}</span>
+                            ${p.originalPrice ? `<span class="text-xs text-gray-400 line-through">${formatVND(p.originalPrice)}</span>` : ''}
+                        </div>
+                        
+                        <!-- Size Selector -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${p.sizes.map(size => `
+                                <button onclick="selectSize(${p.id}, '${size}')" 
+                                        class="px-2.5 py-1 text-[11px] font-bold rounded border transition-colors ${selectedSizes[p.id] === size ? 'bg-apex-black text-white border-apex-black' : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-apex-black'}">
+                                    ${size}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="addToCart(${p.id})" class="mt-auto w-full bg-apex-black hover:bg-apex-accent text-white font-bold text-xs uppercase py-3 rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Select Size
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            const existing = cart.find(item => item.id === productId && item.size === size);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Đã thêm "${product.name}" (${size}) vào giỏ!`);
+            toggleCart(true);
+        }
+
+        // Update Quantity
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Remove Item
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = formatVND(totalPrice);
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="text-center py-16 text-gray-400">
+                        <i class="fa-solid fa-bag-shopping text-5xl mb-3 opacity-30"></i>
+                        <p class="font-medium text-sm">Giỏ hàng của bạn đang trống</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-bold text-xs line-clamp-2">${item.name}</h4>
+                            <button onclick="removeItem(${idx})" class="text-gray-400 hover:text-red-500 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-0.5">Size: <span class="font-bold text-apex-black">${item.size}</span></p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-black text-sm text-apex-accent">${formatVND(item.price)}</span>
+                            <div class="flex items-center border border-gray-200 rounded-lg bg-white">
+                                <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 text-xs font-bold hover:bg-gray-100 rounded-l-lg">-</button>
+                                <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+                                <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 text-xs font-bold hover:bg-gray-100 rounded-r-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Cart Drawer
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        document.getElementById('cart-btn').addEventListener('click', () => toggleCart(true));
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(b => {
+                    b.classList.remove('bg-apex-black', 'text-white', 'active');
+                    b.classList.add('bg-white', 'text-apex-black', 'border', 'border-gray-200');
+                });
+                btn.classList.add('bg-apex-black', 'text-white', 'active');
+                btn.classList.remove('bg-white', 'text-apex-black', 'border', 'border-gray-200');
+
+                currentFilter = btn.dataset.filter;
+                currentCategory = null;
+                document.getElementById('filter-status').textContent = `Hiển thị danh mục: ${btn.textContent}`;
+                renderProducts();
+            });
+        });
+
+        // Filter by Category
+        function filterByCategory(cat) {
+            currentCategory = cat === 'all' ? null : cat;
+            currentFilter = 'all';
+            const labels = {
+                all: 'Tất cả sản phẩm chính hãng',
+                running: 'Chạy bộ',
+                gym: 'Gym & Fitness',
+                football: 'Bóng đá',
+                racket: 'Cầu lông & Tennis'
+            };
+            document.getElementById('filter-status').textContent = `Bộ môn: ${labels[cat]}`;
+            renderProducts();
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            currentFilter = 'all';
+            currentCategory = null;
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            document.getElementById('filter-status').textContent = 'Hiển thị tất cả sản phẩm chính hãng';
+            renderProducts();
+        }
+
+        // Search
+        function handleSearch(e) {
+            searchQuery = e.target.value;
+            renderProducts();
+        }
+        document.getElementById('search-input').addEventListener('input', handleSearch);
+        document.getElementById('search-input-mobile').addEventListener('input', handleSearch);
+
+        // Checkout Mock
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Vui lòng thêm sản phẩm trước khi thanh toán!');
+                return;
+            }
+            alert('Cảm ơn bạn đã đặt hàng tại APEX SPORT! Đây là bản demo giao diện tĩnh (GitHub Pages).');
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // Newsletter Mock
+        function handleNewsletter(e) {
+            e.preventDefault();
+            showToast('Đăng ký nhận ưu đãi thành công! Kiểm tra email của bạn.');
+            e.target.reset();
+        }
+
+        // Flash Sale Countdown Timer
+        let totalSeconds = 5 * 3600 + 42 * 60 + 19;
+        setInterval(() => {
+            if (totalSeconds <= 0) return;
+            totalSeconds--;
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            document.getElementById('timer-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('timer-minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('timer-seconds').textContent = String(s).padStart(2, '0');
+        }, 1000);
+
+        // Initial Render
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
